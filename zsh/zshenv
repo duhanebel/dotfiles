@@ -1,0 +1,9 @@
+#
+# ~/.zshenv — sourced by every zsh (based on Prezto's runcoms/zshenv).
+# Keep this tiny: environment only.
+#
+
+# Ensure that a non-login, non-interactive shell has a defined environment.
+if [[ ( "$SHLVL" -eq 1 && ! -o LOGIN ) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
+  source "${ZDOTDIR:-$HOME}/.zprofile"
+fi

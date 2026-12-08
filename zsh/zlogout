@@ -1,0 +1,10 @@
+#
+# ~/.zlogout — login shells, at logout.
+# Same message as the old (2016) Prezto runcom; printed only to a TTY.
+#
+
+[[ -o INTERACTIVE && -t 2 ]] && cat >&2 <<-EOM
+
+Thank you. Come again!
+  -- Dr. Apu Nahasapeemapetilon
+EOM

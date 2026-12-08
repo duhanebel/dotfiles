@@ -1,0 +1,27 @@
+# Universal-ctags options (read from ~/.ctags.d/*.ctags).
+# Ported from YADR's Exuberant ~/.ctags: universal-ctags has built-in parsers
+# for JavaScript, Markdown, CSS/SCSS/Less and Ruby (incl. constants), so only
+# CoffeeScript (no built-in parser) still needs regexes. Rails-only regexes dropped.
+
+--langdef=coffee
+--map-coffee=+.coffee
+--kinddef-coffee=f,function,functions
+--kinddef-coffee=v,variable,variables
+--regex-coffee=/^[ \t]*([A-Za-z.]+)[ \t]+=.*->.*$/\1/f/
+--regex-coffee=/^[ \t]*([A-Za-z.]+)[ \t]+=[^->\n]*$/\1/v/
+
+# Do not tag JSON (compile_commands.json, package.json…): pure noise for tag jumps
+--languages=-JSON
+
+# Never descend into these
+--exclude=.git
+--exclude=node_modules
+--exclude=vendor/bundle
+--exclude=tmp
+--exclude=log
+
+# Assembly: the built-in Asm parser (labels, macros, defines, sections) also for
+# NASM and Z80 file extensions.
+--map-Asm=+.nasm
+--map-Asm=+.z80
+--map-Asm=+.z8a

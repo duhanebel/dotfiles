@@ -1,0 +1,12 @@
+# tmuxp load example
+session_name: example
+start_directory: ~/Development
+windows:
+  - window_name: edit
+    layout: main-vertical
+    panes:
+      - shell_command: vim
+      - # empty pane: just a shell
+  - window_name: logs
+    panes:
+      - shell_command: tail -f /var/log/system.log

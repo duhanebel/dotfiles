@@ -1,0 +1,102 @@
+#
+# skwp — single-line prompt with Git information on the left and Ruby on the right.
+#
+# YADR's prompt_skwp_setup with upstream Prezto's later improvements that do not
+# change the look:
+#   * `git-info` is no longer called with `on` (that wrote prompt.showinfo=true
+#     into every repository's .git/config on every prompt);
+#   * git-info verbose mode is set explicitly (upstream defaults to non-verbose,
+#     which would hide the added/deleted/modified/untracked dots);
+#   * git-info now escapes branch names (escape-eval); the prompt un-escapes
+#     them with ${(e)...}, so a branch called e.g. 'x$(id)' is shown literally,
+#     never executed. (Upstream's skwp re-escapes after (e), which displays
+#     stray backslashes; this copy shows the name exactly as YADR did.)
+#   * declares the prompt as managed for Prezto.
+#
+# Authors:
+#   Steve Losh <steve@stevelosh.com>
+#   Bart Trojanowski <bart@jukie.net>
+#   Brian Carper <brian@carper.ca>
+#   steeef <steeef@gmail.com>
+#   Sorin Ionescu <sorin.ionescu@gmail.com>
+#   Yan Pritzker <yan@pritzker.ws>
+#
+
+function prompt_skwp_precmd {
+  setopt LOCAL_OPTIONS
+  unsetopt XTRACE KSH_ARRAYS
+
+  # Get Git repository information.
+  if (( $+functions[git-info] )); then
+    git-info
+  fi
+
+  # Get Ruby information.
+  if (( $+functions[ruby-info] )); then
+    ruby-info
+  fi
+}
+
+function prompt_skwp_setup {
+  setopt LOCAL_OPTIONS
+  unsetopt XTRACE KSH_ARRAYS
+  prompt_opts=(cr percent sp subst)
+
+  # Load required functions.
+  autoload -Uz add-zsh-hook
+
+  # Add hook to set up prompt parameters before each command.
+  add-zsh-hook precmd prompt_skwp_precmd
+
+  # Tell Prezto we manage this prompt.
+  zstyle ':prezto:module:prompt' managed 'yes'
+
+  # Use extended color palette if available.
+  if [[ $TERM = *256color* || $TERM = *rxvt* ]]; then
+    _prompt_skwp_colors=(
+      "%F{81}"  # Turquoise
+      "%F{166}" # Orange
+      "%F{135}" # Purple
+      "%F{161}" # Hotpink
+      "%F{118}" # Limegreen
+    )
+  else
+    _prompt_skwp_colors=(
+      "%F{cyan}"
+      "%F{yellow}"
+      "%F{magenta}"
+      "%F{red}"
+      "%F{green}"
+    )
+  fi
+
+  # Set git-info parameters.
+  zstyle ':prezto:module:git:info' verbose 'yes'
+  zstyle ':prezto:module:git:info:branch' format "${_prompt_skwp_colors[1]}%b%f"
+  zstyle ':prezto:module:git:info:added' format "${_prompt_skwp_colors[5]}●%f"
+  zstyle ':prezto:module:git:info:deleted' format "${_prompt_skwp_colors[2]}●%f"
+  zstyle ':prezto:module:git:info:modified' format "${_prompt_skwp_colors[4]}●%f"
+  zstyle ':prezto:module:git:info:untracked' format "${_prompt_skwp_colors[3]}●%f"
+  zstyle ':prezto:module:git:info:keys' format 'prompt' '(%b%d%a%m%u)'
+
+  # Set ruby-info parameters.
+  zstyle ':prezto:module:ruby:info:version' format '[%v]'
+
+  # Host: short name (%m) by default. Machines installed with
+  # `install.sh --fqdn-prompt` show the fully qualified name instead.
+  local host='%m'
+  if [[ -e "$HOME/.local/state/dotfiles/prompt-fqdn" ]]; then
+    host='%M'
+    if [[ $HOST != *.* ]]; then
+      local fqdn=$(hostname -f 2>/dev/null)
+      [[ $fqdn == *.* ]] && host=${fqdn//\%/%%}
+    fi
+  fi
+
+  # Define prompts.
+  PROMPT="${_prompt_skwp_colors[3]}%n%f@${_prompt_skwp_colors[2]}${host}%f ${_prompt_skwp_colors[5]}%~%f "'${(e)git_info[prompt]}'"$ "
+  RPROMPT='%F{blue}${ruby_info[version]}'
+}
+
+prompt_skwp_setup "$@"
+# vim: ft=zsh

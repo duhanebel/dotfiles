@@ -1,0 +1,73 @@
+#
+# ~/.zpreztorc — Prezto options.
+# Ported from YADR's zsh/prezto-override/zpreztorc; see conf.d/10-prezto-compat.zsh
+# for the settings that keep 2016-Prezto behaviour on top of upstream Prezto.
+#
+
+#
+# General
+#
+
+# Set case-sensitivity for completion, history lookup, etc.
+zstyle ':prezto:*:*' case-sensitive 'no'
+
+# Color output (auto set to 'no' on dumb terminals).
+zstyle ':prezto:*:*' color 'yes'
+
+#
+# History
+#
+# Upstream default: ${ZDOTDIR:-$HOME}/.zsh_history. install.sh copies the old
+# YADR ~/.zhistory there once (see README).
+
+# Set the Prezto modules to load (browse modules).
+# The order matters. ('fasd' was dropped in favour of zoxide.)
+# 'ssh' (ssh-agent management) is Linux-only: the 2016 module skipped macOS,
+# where launchd/Keychain provide the agent; upstream would now take it over.
+zstyle ':prezto:load' pmodule \
+  'environment' \
+  'terminal' \
+  'editor' \
+  'history' \
+  'directory' \
+  'spectrum' \
+  'utility' \
+  'completion' \
+  'archive' \
+  'git' \
+  'osx' \
+  'ruby' \
+  'syntax-highlighting' \
+  'history-substring-search' \
+  ${${OSTYPE:#darwin*}:+'ssh'} \
+  'prompt'
+
+#
+# Editor
+#
+
+# Set the key mapping style to 'emacs' or 'vi'.
+# (YADR switches to vi mode afterwards with `bindkey -v`; see conf.d/40-keybindings.zsh.)
+zstyle ':prezto:module:editor' key-bindings 'emacs'
+
+#
+# Prompt
+#
+
+# Prezto does not pick the prompt: conf.d/70-prompt.zsh runs `prompt skwp`
+# from zsh/prompts (the repo's copy wins over Prezto's).
+zstyle ':prezto:module:prompt' theme 'off'
+
+#
+# SSH-Agent
+#
+
+# Enable ssh-agent forwarding. (Kept from YADR; the module is now called 'ssh'.)
+zstyle ':prezto:module:ssh-agent' forwarding 'yes'
+
+#
+# Terminal
+#
+
+# Auto set the tab and window titles.
+zstyle ':prezto:module:terminal' auto-title 'yes'

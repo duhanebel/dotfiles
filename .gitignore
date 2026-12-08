@@ -1,0 +1,7 @@
+# vim-plug installs plugins here
+/vim/plugged/
+# persistent undo files
+/vim/backups/
+/vim/.netrwhist
+*.zwc
+.DS_Store

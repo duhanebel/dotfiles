@@ -1,0 +1,24 @@
+#
+# ~/.zshrc — interactive shells.
+#
+#   1. Prezto (submodule at zsh/prezto, also linked as ~/.zprezto), configured by ~/.zpreztorc
+#   2. zsh/conf.d/*.zsh from this repo, in lexical order
+#   3. ~/.zshrc.local (optional, untracked, machine-specific) — sourced last
+#
+
+# Repo root, resolved through the ~/.zshrc symlink.
+DOTFILES="${${(%):-%x}:A:h:h}"
+
+# Source Prezto.
+if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
+  source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
+fi
+
+for _conf in "$DOTFILES"/zsh/conf.d/*.zsh(N); do
+  source "$_conf"
+done
+unset _conf
+
+if [[ -r "${ZDOTDIR:-$HOME}/.zshrc.local" ]]; then
+  source "${ZDOTDIR:-$HOME}/.zshrc.local"
+fi
